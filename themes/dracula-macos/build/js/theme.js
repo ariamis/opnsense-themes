@@ -1,6 +1,6 @@
 /* Dracula theme OPNsense */
 (function () {
-  var OUT = ["#ff5555", "#ffb86c", "#f1fa8c", "#50fa7b", "#8be9fd", "#bd93f9", "#ff79c6", "#44475a", "#6272a4", "#f8f8f2", "#282a36", "#21222c", "#191a21"];
+  var OUT = ["#ff5555", "#ffb86c", "#f1fa8c", "#50fa7b", "#8be9fd", "#bd93f9", "#ff79c6", "#44475a", "#6272a4", "#f8f8f2", "#282a36", "#21222c", "#191a21", "#725e98", "#94527e", "#5a8a9a", "#3c9258", "#947151"];
   var KEYS = ["backgroundColor", "borderColor", "pointBackgroundColor", "pointBorderColor", "hoverBackgroundColor", "hoverBorderColor"];
   var cx = document.createElement("canvas").getContext("2d");
 
@@ -35,11 +35,13 @@
     return "#ff79c6";
   }
 
+  var CLASSIC = {"#1f77b4": "#bd93f9", "#ff7f0e": "#ff79c6", "#2ca02c": "#8be9fd", "#d62728": "#50fa7b", "#9467bd": "#ffb86c", "#8c564b": "#ff5555", "#e377c2": "#f1fa8c", "#7f7f7f": "#725e98", "#bcbd22": "#94527e", "#17becf": "#5a8a9a"};
+
   function map(c) {
     if (typeof c !== "string") return c;
     var p = parse(c);
     if (!p || OUT.indexOf(hex(p[0], p[1], p[2])) >= 0) return c;
-    var o = pick(p[0], p[1], p[2]);
+    var o = CLASSIC[hex(p[0], p[1], p[2])] || pick(p[0], p[1], p[2]);
     if (p[3] >= 1) return o;
     return "rgba(" + parseInt(o.substr(1, 2), 16) + "," + parseInt(o.substr(3, 2), 16) + "," + parseInt(o.substr(5, 2), 16) + "," + p[3] + ")";
   }
@@ -72,9 +74,19 @@
     });
   }
 
+  var GRID = "rgba(68, 71, 90, 0.6)";
+
   var plugin = {
     id: "dracula-recolor",
     beforeUpdate: function (chart) {
+      var scales = chart.options.scales || {};
+      Object.keys(scales).forEach(function (k) {
+        try {
+          scales[k].grid.color = GRID;
+          scales[k].grid.borderColor = GRID;
+          if (scales[k].border) scales[k].border.color = GRID;
+        } catch (e) {}
+      });
       var round = chart.config.type === "doughnut" || chart.config.type === "pie";
       (chart.data.datasets || []).forEach(function (ds) {
         wrap(ds);

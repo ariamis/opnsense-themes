@@ -1,6 +1,6 @@
 /* Tokyo Night theme OPNsense */
 (function () {
-  var OUT = ["#7aa2f7", "#bb9af7", "#9ece6a", "#7dcfff", "#e0af68", "#ff9e64", "#f7768e", "#565f89", "#414868", "#1a1b26", "#16161e", "#292e42", "#c0caf5"];
+  var OUT = ["#7aa2f7", "#bb9af7", "#9ece6a", "#7dcfff", "#e0af68", "#ff9e64", "#f7768e", "#565f89", "#414868", "#1a1b26", "#16161e", "#292e42", "#c0caf5", "#4a5e8e", "#6a5a8e", "#4c7592", "#5c7448", "#7d6547"];
   var KEYS = ["backgroundColor", "borderColor", "pointBackgroundColor", "pointBorderColor", "hoverBackgroundColor", "hoverBorderColor"];
   var cx = document.createElement("canvas").getContext("2d");
 
@@ -35,11 +35,13 @@
     return "#bb9af7";
   }
 
+  var CLASSIC = {"#1f77b4": "#7aa2f7", "#ff7f0e": "#bb9af7", "#2ca02c": "#7dcfff", "#d62728": "#9ece6a", "#9467bd": "#e0af68", "#8c564b": "#f7768e", "#e377c2": "#ff9e64", "#7f7f7f": "#4a5e8e", "#bcbd22": "#6a5a8e", "#17becf": "#4c7592"};
+
   function map(c) {
     if (typeof c !== "string") return c;
     var p = parse(c);
     if (!p || OUT.indexOf(hex(p[0], p[1], p[2])) >= 0) return c;
-    var o = pick(p[0], p[1], p[2]);
+    var o = CLASSIC[hex(p[0], p[1], p[2])] || pick(p[0], p[1], p[2]);
     if (p[3] >= 1) return o;
     return "rgba(" + parseInt(o.substr(1, 2), 16) + "," + parseInt(o.substr(3, 2), 16) + "," + parseInt(o.substr(5, 2), 16) + "," + p[3] + ")";
   }
@@ -72,9 +74,19 @@
     });
   }
 
+  var GRID = "rgba(65, 72, 104, 0.6)";
+
   var plugin = {
     id: "tokyonight-recolor",
     beforeUpdate: function (chart) {
+      var scales = chart.options.scales || {};
+      Object.keys(scales).forEach(function (k) {
+        try {
+          scales[k].grid.color = GRID;
+          scales[k].grid.borderColor = GRID;
+          if (scales[k].border) scales[k].border.color = GRID;
+        } catch (e) {}
+      });
       var round = chart.config.type === "doughnut" || chart.config.type === "pie";
       (chart.data.datasets || []).forEach(function (ds) {
         wrap(ds);

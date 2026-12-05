@@ -1,6 +1,6 @@
 /* Night City theme OPNsense */
 (function () {
-  var OUT = ["#ffee08", "#b8a800", "#1ded83", "#00ffff", "#00a8a8", "#ff003c", "#b3002a", "#8c7a7f", "#3a2a2e", "#0e0e0e", "#161214", "#1f1a1c", "#fafafa"];
+  var OUT = ["#ffee08", "#b8a800", "#1ded83", "#00ffff", "#00a8a8", "#ff003c", "#b3002a", "#8c7a7f", "#3a2a2e", "#0e0e0e", "#161214", "#1f1a1c", "#fafafa", "#978d01", "#867e0b", "#078686", "#860725", "#167e48", "#524e08", "#60071c"];
   var KEYS = ["backgroundColor", "borderColor", "pointBackgroundColor", "pointBorderColor", "hoverBackgroundColor", "hoverBorderColor"];
   var cx = document.createElement("canvas").getContext("2d");
 
@@ -35,11 +35,13 @@
     return "#00a8a8";
   }
 
+  var CLASSIC = {"#1f77b4": "#ffee08", "#ff7f0e": "#00ffff", "#2ca02c": "#ff003c", "#d62728": "#1ded83", "#9467bd": "#978d01", "#8c564b": "#b3002a", "#e377c2": "#867e0b", "#7f7f7f": "#078686", "#bcbd22": "#860725", "#17becf": "#167e48"};
+
   function map(c) {
     if (typeof c !== "string") return c;
     var p = parse(c);
     if (!p || OUT.indexOf(hex(p[0], p[1], p[2])) >= 0) return c;
-    var o = pick(p[0], p[1], p[2]);
+    var o = CLASSIC[hex(p[0], p[1], p[2])] || pick(p[0], p[1], p[2]);
     if (p[3] >= 1) return o;
     return "rgba(" + parseInt(o.substr(1, 2), 16) + "," + parseInt(o.substr(3, 2), 16) + "," + parseInt(o.substr(5, 2), 16) + "," + p[3] + ")";
   }
@@ -72,9 +74,19 @@
     });
   }
 
+  var GRID = "rgba(58, 42, 46, 0.6)";
+
   var plugin = {
     id: "nightcity-recolor",
     beforeUpdate: function (chart) {
+      var scales = chart.options.scales || {};
+      Object.keys(scales).forEach(function (k) {
+        try {
+          scales[k].grid.color = GRID;
+          scales[k].grid.borderColor = GRID;
+          if (scales[k].border) scales[k].border.color = GRID;
+        } catch (e) {}
+      });
       var round = chart.config.type === "doughnut" || chart.config.type === "pie";
       (chart.data.datasets || []).forEach(function (ds) {
         wrap(ds);
