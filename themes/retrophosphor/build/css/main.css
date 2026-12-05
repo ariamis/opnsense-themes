@@ -6870,3 +6870,29 @@ input[type="file"]::-webkit-file-upload-button {
 .fw-block, .fw-block > *, tr.fw-block td, .tabulator-row.fw-block .tabulator-cell { background-color: rgba(166, 107, 66, 0.4) !important; }
 .panel-success > .panel-heading { background-color: #65a84e !important; border-color: #65a84e !important; color: #07110a !important; }
 .panel-danger > .panel-heading, .list-group-item-danger, a.list-group-item-danger, .has-error .input-group-addon { background-color: #c58a58 !important; border-color: #c58a58 !important; }
+
+/* Fields filled by a password manager (1Password) or browser autofill: an inset shadow covers the injected blue fill.
+   Separate rules, because one unknown selector would drop a whole selector list. */
+input[data-com-onepassword-filled]:not(#_), select[data-com-onepassword-filled]:not(#_), textarea[data-com-onepassword-filled]:not(#_) {
+  -webkit-box-shadow: 0 0 0 1000px #18351c inset !important; box-shadow: 0 0 0 1000px #18351c inset !important;
+  -webkit-text-fill-color: #a8d98a !important; color: #a8d98a !important; caret-color: #a8d98a !important; border-color: #83c75a !important;
+}
+input:-webkit-autofill:not(#_) {
+  -webkit-box-shadow: 0 0 0 1000px #18351c inset !important; box-shadow: 0 0 0 1000px #18351c inset !important;
+  -webkit-text-fill-color: #a8d98a !important; caret-color: #a8d98a !important; border-color: #83c75a !important;
+}
+input:autofill:not(#_) {
+  box-shadow: 0 0 0 1000px #18351c inset !important; filter: none;
+  -webkit-text-fill-color: #a8d98a !important; color: #a8d98a !important; caret-color: #a8d98a !important; border-color: #83c75a !important;
+}
+
+/* Scanlines over the whole screen; clicks pass through */
+body::after {
+  content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 2147483647; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0, 0, 0, 0.22) 2px, rgba(0, 0, 0, 0.22) 3px);
+}
+
+/* Page title with a blinking block cursor */
+.page-content-head h1::after { content: ""; display: inline-block; width: 0.6em; height: 1em; margin-left: 0.3em; vertical-align: text-bottom; background: #83c75a; animation: term-cursor 1.1s steps(1) infinite; }
+@keyframes term-cursor { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .page-content-head h1::after { animation: none; } }

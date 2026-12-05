@@ -1,6 +1,6 @@
 # OPNsense themes by ariamis
 
-Five dark themes for the OPNsense web interface. They are plain theme folders: nothing in OPNsense core is modified, and each one can be removed by selecting another theme and deleting its folder.
+Six dark themes for the OPNsense web interface. They are plain theme folders: nothing in OPNsense core is modified, and each one can be removed by selecting another theme and deleting its folder.
 
 Tested on OPNsense 26.7.9_1 (FreeBSD 15.1). Other versions are untested. These are manual, unsupported theme installs, not an official OPNsense package. Try them on a non-production firewall first, and back up your configuration before copying files into `/usr/local/opnsense/www/themes/`.
 
@@ -17,6 +17,7 @@ Dashboard and login page of each theme. Hostnames, IP addresses and device names
 | `nightcity` | ![nightcity dashboard](screenshots/opnsense-theme-night-city-dashboard.png) | ![nightcity login](screenshots/opnsense-theme-night-city-login.png) |
 | `tokyonight` | ![tokyonight dashboard](screenshots/opnsense-theme-tokyo-night-dashboard.png) | ![tokyonight login](screenshots/opnsense-theme-tokyo-night-login.png) |
 | `retrophosphor` | ![retrophosphor dashboard](screenshots/opnsense-theme-retro-phosphor-dashboard.png) | ![retrophosphor login](screenshots/opnsense-theme-retro-phosphor-login.png) |
+| `retrophosphor-amber` | ![retrophosphor-amber dashboard](screenshots/opnsense-theme-retro-phosphor-amber-dashboard.png) | ![retrophosphor-amber login](screenshots/opnsense-theme-retro-phosphor-amber-login.png) |
 
 ## Themes
 
@@ -27,6 +28,7 @@ Dashboard and login page of each theme. Hostnames, IP addresses and device names
 | `nightcity` | Night City (black, yellow, cyan, red) | Rajdhani, Orbitron and Fira Code (bundled) |
 | `tokyonight` | Tokyo Night (Night variant) | Inter and Fira Code (bundled) |
 | `retrophosphor` | Retro Phosphor (green phosphor on near-black) | Inter and Fira Code (bundled) |
+| `retrophosphor-amber` | Amber, orange and red on near-black, terminal style | Fira Code (bundled) |
 
 Notes on fonts:
 
@@ -36,6 +38,7 @@ Notes on fonts:
 
 ## What is different from a normal theme
 
+- `retrophosphor` and `retrophosphor-amber` have a terminal look: scanlines over the page and a blinking cursor after the page title (the blinking stops if your system asks for reduced motion).
 - Charts follow the theme. Each theme ships a small `build/js/theme.js` that recolours the Chart.js widgets (interface statistics, firewall, memory, disk, traffic graph, thermal sensors) and the Smoothie CPU graph. CSS alone cannot do this because these charts are drawn on a canvas.
 - The Memory and Disk gauges are fixed so their detail line (for example `1362 / 32486 MB`) is no longer cut off when the font is wider than the default.
 

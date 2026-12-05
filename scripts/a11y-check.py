@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-THEMES = ["dracula-inter", "dracula-macos", "nightcity", "tokyonight", "retrophosphor"]
+THEMES = ["dracula-inter", "dracula-macos", "nightcity", "tokyonight", "retrophosphor", "retrophosphor-amber"]
 HEX = re.compile(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b")
 RGB = re.compile(r"rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)")
 

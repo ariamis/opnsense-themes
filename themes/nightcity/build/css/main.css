@@ -6857,3 +6857,18 @@ input[type="file"]::-webkit-file-upload-button {
 .form-control:-webkit-autofill,.form-control:-webkit-autofill:hover,.form-control:-webkit-autofill:focus{-webkit-text-fill-color:var(--bg)!important;box-shadow:0 0 0 1000px var(--fg) inset!important;caret-color:var(--bg)}
 .form-control:autofill,.form-control:autofill:hover,.form-control:autofill:focus{-webkit-text-fill-color:var(--bg)!important;box-shadow:0 0 0 1000px var(--fg) inset!important;caret-color:var(--bg)}
 .form-control:focus-visible{outline:none!important}
+
+/* Fields filled by a password manager (1Password) or browser autofill: an inset shadow covers the injected blue fill.
+   Separate rules, because one unknown selector would drop a whole selector list. */
+input[data-com-onepassword-filled]:not(#_), select[data-com-onepassword-filled]:not(#_), textarea[data-com-onepassword-filled]:not(#_) {
+  -webkit-box-shadow: 0 0 0 1000px #1f1a1c inset !important; box-shadow: 0 0 0 1000px #1f1a1c inset !important;
+  -webkit-text-fill-color: #fafafa !important; color: #fafafa !important; caret-color: #fafafa !important; border-color: #ffee08 !important;
+}
+input:-webkit-autofill:not(#_) {
+  -webkit-box-shadow: 0 0 0 1000px #1f1a1c inset !important; box-shadow: 0 0 0 1000px #1f1a1c inset !important;
+  -webkit-text-fill-color: #fafafa !important; caret-color: #fafafa !important; border-color: #ffee08 !important;
+}
+input:autofill:not(#_) {
+  box-shadow: 0 0 0 1000px #1f1a1c inset !important; filter: none;
+  -webkit-text-fill-color: #fafafa !important; color: #fafafa !important; caret-color: #fafafa !important; border-color: #ffee08 !important;
+}
