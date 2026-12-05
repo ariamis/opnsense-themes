@@ -16,7 +16,7 @@ Dashboard and login page of each theme. Hostnames, IP addresses and device names
 | `dracula-macos` | ![dracula-macos dashboard](screenshots/opnsense-theme-dracula-macos-dashboard.png) | ![dracula-macos login](screenshots/opnsense-theme-dracula-macos-login.png) |
 | `nightcity` | ![nightcity dashboard](screenshots/opnsense-theme-night-city-dashboard.png) | ![nightcity login](screenshots/opnsense-theme-night-city-login.png) |
 | `tokyonight` | ![tokyonight dashboard](screenshots/opnsense-theme-tokyo-night-dashboard.png) | ![tokyonight login](screenshots/opnsense-theme-tokyo-night-login.png) |
-| `retrophosphor` | no screenshot yet | no screenshot yet |
+| `retrophosphor` | ![retrophosphor dashboard](screenshots/opnsense-theme-retro-phosphor-dashboard.png) | ![retrophosphor login](screenshots/opnsense-theme-retro-phosphor-login.png) |
 
 ## Themes
 
