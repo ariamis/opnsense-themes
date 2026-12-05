@@ -1,6 +1,6 @@
 # OPNsense themes by ariamis
 
-Four dark themes for the OPNsense web interface. They are plain theme folders: nothing in OPNsense core is modified, and each one can be removed by selecting another theme and deleting its folder.
+Five dark themes for the OPNsense web interface. They are plain theme folders: nothing in OPNsense core is modified, and each one can be removed by selecting another theme and deleting its folder.
 
 Tested on OPNsense 26.7.9_1 (FreeBSD 15.1). Other versions are untested. These are manual, unsupported theme installs, not an official OPNsense package. Try them on a non-production firewall first, and back up your configuration before copying files into `/usr/local/opnsense/www/themes/`.
 
@@ -16,6 +16,7 @@ Dashboard and login page of each theme. Hostnames, IP addresses and device names
 | `dracula-macos` | ![dracula-macos dashboard](screenshots/opnsense-theme-dracula-macos-dashboard.png) | ![dracula-macos login](screenshots/opnsense-theme-dracula-macos-login.png) |
 | `nightcity` | ![nightcity dashboard](screenshots/opnsense-theme-night-city-dashboard.png) | ![nightcity login](screenshots/opnsense-theme-night-city-login.png) |
 | `tokyonight` | ![tokyonight dashboard](screenshots/opnsense-theme-tokyo-night-dashboard.png) | ![tokyonight login](screenshots/opnsense-theme-tokyo-night-login.png) |
+| `retrophosphor` | no screenshot yet | no screenshot yet |
 
 ## Themes
 
@@ -25,6 +26,7 @@ Dashboard and login page of each theme. Hostnames, IP addresses and device names
 | `dracula-macos` | Dracula | System font stack (no Inter, Fira Code or Apple fonts bundled) |
 | `nightcity` | Night City (black, yellow, cyan, red) | Rajdhani, Orbitron and Fira Code (bundled) |
 | `tokyonight` | Tokyo Night (Night variant) | Inter and Fira Code (bundled) |
+| `retrophosphor` | Retro Phosphor (green phosphor on near-black) | Inter and Fira Code (bundled) |
 
 Notes on fonts:
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static contrast and focus check for the theme CSS.
 
-Usage: python3 -I scripts/a11y-check.py [theme ...]     (default: all four)
+Usage: python3 -I scripts/a11y-check.py [theme ...]     (default: all five)
 
 For every rule in themes/<name>/build/css/main.css that sets both a text
 colour and a background colour it computes the WCAG contrast ratio. Rules that
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-THEMES = ["dracula-inter", "dracula-macos", "nightcity", "tokyonight"]
+THEMES = ["dracula-inter", "dracula-macos", "nightcity", "tokyonight", "retrophosphor"]
 HEX = re.compile(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b")
 RGB = re.compile(r"rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)")
 

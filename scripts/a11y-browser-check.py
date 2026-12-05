@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Browser-based contrast and focus check for the four themes.
+"""Browser-based contrast and focus check for the five themes.
 
-Usage: python3 -I scripts/a11y-browser-check.py [theme ...]   (default: all four)
+Usage: python3 -I scripts/a11y-browser-check.py [theme ...]   (default: all five)
 Needs: python3 playwright with Chromium (development only, not part of the release).
 
 Renders scripts/a11y-sample.html (common Bootstrap 3 / OPNsense components) with
@@ -21,7 +21,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-THEMES = ["dracula-inter", "dracula-macos", "nightcity", "tokyonight"]
+THEMES = ["dracula-inter", "dracula-macos", "nightcity", "tokyonight", "retrophosphor"]
 
 JS = r"""
 () => {

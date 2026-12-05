@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Build the four release tarballs and SHA256SUMS from themes/.
+# Build the five release tarballs and SHA256SUMS from themes/.
 # Usage: scripts/package-release.sh            (output goes to dist/)
 # Needs: bash, GNU tar, gzip, sha256sum, node (optional, syntax check only).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-THEMES=(dracula-inter dracula-macos nightcity tokyonight)
+THEMES=(dracula-inter dracula-macos nightcity tokyonight retrophosphor)
 DIST="$ROOT/dist"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
