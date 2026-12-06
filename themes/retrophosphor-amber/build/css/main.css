@@ -6998,3 +6998,7 @@ select.form-control:focus, textarea.form-control:focus {
 .tabulator .tabulator-footer .tabulator-page:not(:disabled):focus-visible {
   color: #0c0c0c !important;
 }
+
+/* 1.2.2: status text colours stay readable on striped and hovered table rows (lightened only as far as needed) */
+.table-hover > tbody > tr:hover .text-danger { color: #fc7309 !important; }
+.table-hover > tbody > tr:hover .text-muted { color: #fc7309 !important; }
