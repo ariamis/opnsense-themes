@@ -6962,3 +6962,9 @@ a.list-group-item:not(.active):hover, a.list-group-item:not(.active):focus,
 .tabulator .tabulator-footer .tabulator-page:not(:disabled):focus-visible {
   color: #1a1b26 !important;
 }
+
+/* 1.2.2: status text colours stay readable on striped and hovered table rows (lightened only as far as needed) */
+.table-hover > tbody > tr:hover .text-danger { color: #d2afd4 !important; }
+.table-hover > tbody > tr:hover .text-warning { color: #dab481 !important; }
+.table-hover > tbody > tr:hover .text-primary { color: #a3b9f6 !important; }
+.table-hover > tbody > tr:hover .text-muted { color: #b0b9de !important; }
