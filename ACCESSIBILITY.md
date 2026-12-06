@@ -70,3 +70,11 @@ Each theme was selected in System, Settings, General and checked on the Dashboar
 Still not checked: dragging and touch gestures, screen readers, Firefox and Safari.
 
 - Table page buttons (Tabulator paginator): on hover and keyboard focus the stock theme put light text on the accent fill (about 1.6:1). Fixed with dark text in all nine themes; rest, active, hover and focus now all measure at least 4.5:1.
+
+## 1.2.2 live check (all nine themes, OPNsense 26.7.10)
+
+- Striped and hovered table rows: red, purple and grey status text (`text-danger`, `text-primary`, `text-muted`, and in some themes `text-warning`) was below 4.5:1 on the odd-row and hover background. Each colour is now lightened only as far as needed. On hovered rows in the tokyonight and retrophosphor themes the hue moves toward pale to stay readable.
+- 12 pages in each of the nine themes, rendered on the live firewall: 0 low-contrast items, striped rows at least 4.57:1.
+- Dashboard (98 text items per theme): 0 below 4.5:1 in all nine. Thermal Sensors: 9 bars, shortest bar 57 px or more. Reporting: Insight: line legends have 9 of 9 and 7 of 7 distinct colours, pies show 26 distinct fills.
+
+Still not checked: dragging and touch gestures, screen readers, Firefox and Safari, a real stopped service, hover colours on striped rows in a live browser.
