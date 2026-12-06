@@ -21,7 +21,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-THEMES = ["dracula-inter", "dracula-macos", "nightcity", "tokyonight", "retrophosphor", "retrophosphor-amber"]
+THEMES = ["dracula-inter", "dracula-rajdhani", "dracula-macos", "nightcity", "tokyonight", "tokyonight-rajdhani", "retrophosphor", "retrophosphor-rajdhani", "retrophosphor-amber"]
 
 JS = r"""
 () => {

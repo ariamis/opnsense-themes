@@ -5691,7 +5691,7 @@ html, body {
   height: 100%;
   font-family: 'SourceSansProRegular';
   scrollbar-width: thin;
-  scrollbar-color: #161214 #0e0e0e;
+  scrollbar-color: #ffee08 #3a2a2e;
   background-color: #0e0e0e;
 }
 
@@ -6235,13 +6235,13 @@ button.toggle-sidebar {
   height: 0px; }
 
 ::-webkit-scrollbar-track {
-  background: #fafafa;
+  background: #3a2a2e;
   box-shadow: 0px 0px 0px;
   border-radius: 0; }
 
 ::-webkit-scrollbar-thumb {
   background: #ffee08;
-  border: thin solid #fafafa;
+  border: thin solid #3a2a2e;
   border-radius: 0px; }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -6871,4 +6871,77 @@ input:-webkit-autofill:not(#_) {
 input:autofill:not(#_) {
   box-shadow: 0 0 0 1000px #1f1a1c inset !important; filter: none;
   -webkit-text-fill-color: #fafafa !important; color: #fafafa !important; caret-color: #fafafa !important; border-color: #ffee08 !important;
+}
+
+/* ===== 1.2.1: feedback from testing ===== */
+/* Logged-in user in the top bar: normal text colour */
+.navbar-default .navbar-text, .navbar-inverse .navbar-text, .navbar-text { color: #fafafa !important; }
+
+/* System status circle: light when there are no messages, so it differs from the coloured pending states */
+#system_status.text-muted { color: #fafafa !important; }
+
+/* Service status label (play = running, stop = stopped) in the theme's own colours */
+.label-success { background-color: #1ded83 !important; color: #0e0e0e !important; }
+.label-danger { background-color: #ff003c !important; color: #0e0e0e !important; }
+
+/* Help text: more contrast on the striped rows */
+.help-block, .help-block *, small, .small, .form-text { color: #fafafa !important; }
+
+/* Check boxes and radio buttons: a clearly visible border on dark rows */
+input[type="checkbox"]:not(:checked), input[type="radio"]:not(:checked) { border-color: #fafafa !important; border-width: 2px !important; }
+input[type="checkbox"]:not(:checked):hover, input[type="radio"]:not(:checked):hover { border-color: #ffee08 !important; }
+
+/* Selected and open menu entries: tinted background and a bar on the left */
+#mainmenu#mainmenu a.list-group-item.active, #mainmenu#mainmenu a.list-group-item.active-menu-title, #mainmenu#mainmenu .active-menu > a.list-group-item[aria-expanded="true"] {
+  background-color: #3a2a2e !important; color: #fafafa !important;
+}
+#mainmenu#mainmenu a.list-group-item.active { box-shadow: inset 3px 0 0 #ffee08 !important; font-weight: 600; }
+
+/* Small text inside coloured controls keeps the colour of its parent */
+.btn small, .btn .small, .label small, .badge small, .progress-bar small, .panel-heading small, .modal-header small, .alert small, .well small { color: inherit !important; }
+
+/* Icon-font class on the button itself (Live View info button): keep the icon font */
+button.fa, .btn.fa, a.fa, a.btn.fa { font-family: FontAwesome !important; }
+
+/* ===== 1.2.1: Rajdhani is thin on filled backgrounds; make that text bold and a little larger ===== */
+.progress-bar, .progress-bar *, .progress .progress-bar span,
+.label, .badge, .btn, .btn *:not(.fa):not(.glyphicon),
+.dropdown-item.active, .dropdown-item.selected, .bootstrap-select .dropdown-menu li.selected a { font-weight: 700 !important; }
+.progress-bar, .progress-bar *, .progress .progress-bar span { font-size: 16px !important; }
+.label, .badge { font-size: 14px !important; }
+
+/* ===== 1.2.1: headings, bold text, table headers and tabs inherited Source Sans Pro from the base theme; use Rajdhani everywhere ===== */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, b, strong, th, .table th, .table > thead:first-child > tr:first-child > td,
+.nav-tabs > li > a, .nav-tabs.nav-justified > li > a { font-family: "Rajdhani", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important; }
+
+/* ===== 1.2.1: dropdown buttons clip long text (fixed width); show an ellipsis instead of cutting the text ===== */
+.bootstrap-select > .dropdown-toggle .filter-option-inner-inner { text-overflow: ellipsis; }
+
+/* 1.2.1: text fields, dropdowns and text areas show a clear focus ring when reached with the keyboard */
+input.form-control:focus-visible, select.form-control:focus-visible, textarea.form-control:focus-visible,
+select.form-control:focus, textarea.form-control:focus {
+  border-color: #00ffff !important;
+  outline: 2px solid #00ffff !important;
+  outline-offset: 1px !important;
+}
+
+/* 1.2.1: page numbers show dark text on the accent fill when hovered, focused or active */
+.pagination > li > a:hover, .pagination > li > a:focus, .pagination > li > span:hover, .pagination > li > span:focus,
+.pagination > .active > a, .pagination > .active > a:hover, .pagination > .active > a:focus,
+.pagination > .active > span, .pagination > .active > span:hover, .pagination > .active > span:focus { color: #0e0e0e !important; }
+
+
+/* 1.2.1: on narrow screens a dropdown never grows wider than the screen (Reporting > Insight overflowed by about 15 px at phone width) */
+.bootstrap-select, .bootstrap-select > .dropdown-toggle { max-width: min(100%, calc(100vw - 40px)) !important; }
+.pull-right:has(> .bootstrap-select) { max-width: 100%; }
+
+/* 1.2.1: standard form tables fit the screen on phones (Firewall and System pages, with the wider theme fonts) */
+@media (max-width: 767px) {
+  table.opnsense_standard_table_form { table-layout: fixed; width: 100%; }
+}
+
+/* 1.2.1: Tabulator page buttons on hover/focus: dark text on the accent fill */
+.tabulator .tabulator-footer .tabulator-page:not(:disabled):hover,
+.tabulator .tabulator-footer .tabulator-page:not(:disabled):focus-visible {
+  color: #0e0e0e !important;
 }

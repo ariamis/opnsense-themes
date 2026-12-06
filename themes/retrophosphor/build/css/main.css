@@ -5691,7 +5691,7 @@ html, body {
   height: 100%;
   font-family: 'SourceSansProRegular';
   scrollbar-width: thin;
-  scrollbar-color: #07110a #07110a;
+  scrollbar-color: #83c75a #28552c;
   background-color: #07110a;
 }
 
@@ -6235,13 +6235,13 @@ button.toggle-sidebar {
   height: 0px; }
 
 ::-webkit-scrollbar-track {
-  background: #a8d98a;
+  background: #28552c;
   box-shadow: 0px 0px 0px;
   border-radius: 0; }
 
 ::-webkit-scrollbar-thumb {
   background: #83c75a;
-  border: thin solid #a8d98a;
+  border: thin solid #28552c;
   border-radius: 0px; }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -6896,3 +6896,74 @@ body::after {
 .page-content-head h1::after { content: ""; display: inline-block; width: 0.6em; height: 1em; margin-left: 0.3em; vertical-align: text-bottom; background: #83c75a; animation: term-cursor 1.1s steps(1) infinite; }
 @keyframes term-cursor { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .page-content-head h1::after { animation: none; } }
+
+/* ===== 1.2.1: feedback from testing ===== */
+/* Logged-in user in the top bar: normal text colour */
+.navbar-default .navbar-text, .navbar-inverse .navbar-text, .navbar-text { color: #a8d98a !important; }
+
+/* System status circle: light when there are no messages, so it differs from the coloured pending states */
+#system_status.text-muted { color: #a8d98a !important; }
+
+/* Service status label (play = running, stop = stopped) in the theme's own colours */
+.label-success { background-color: #9be564 !important; color: #07110a !important; }
+.label-danger { background-color: #c58a58 !important; color: #07110a !important; }
+
+/* Help text: more contrast on the striped rows */
+.help-block, .help-block *, small, .small, .form-text { color: #a8d98a !important; }
+
+/* Check boxes and radio buttons: a clearly visible border on dark rows */
+input[type="checkbox"]:not(:checked), input[type="radio"]:not(:checked) { border-color: #a8d98a !important; border-width: 2px !important; }
+input[type="checkbox"]:not(:checked):hover, input[type="radio"]:not(:checked):hover { border-color: #83c75a !important; }
+
+/* Selected and open menu entries: tinted background and a bar on the left */
+#mainmenu#mainmenu a.list-group-item.active, #mainmenu#mainmenu a.list-group-item.active-menu-title, #mainmenu#mainmenu .active-menu > a.list-group-item[aria-expanded="true"] {
+  background-color: #28552c !important; color: #a8d98a !important;
+}
+#mainmenu#mainmenu a.list-group-item.active { box-shadow: inset 3px 0 0 #83c75a !important; font-weight: 600; }
+
+/* Small text inside coloured controls keeps the colour of its parent */
+.btn small, .btn .small, .label small, .badge small, .progress-bar small, .panel-heading small, .modal-header small, .alert small, .well small { color: inherit !important; }
+
+/* Icon-font class on the button itself (Live View info button): keep the icon font */
+button.fa, .btn.fa, a.fa, a.btn.fa { font-family: FontAwesome !important; }
+
+/* ===== 1.2.1: headings, bold text, table headers and tabs inherited Source Sans Pro from the base theme; use the theme font everywhere ===== */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, b, strong, th, .table th, .table > thead:first-child > tr:first-child > td,
+.nav-tabs > li > a, .nav-tabs.nav-justified > li > a { font-family: "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif !important; }
+
+/* ===== 1.2.1: dropdown buttons clip long text (fixed width); show an ellipsis instead of cutting the text ===== */
+.bootstrap-select > .dropdown-toggle .filter-option-inner-inner { text-overflow: ellipsis; }
+
+/* 1.2.1: text fields, dropdowns and text areas show a clear focus ring when reached with the keyboard */
+input.form-control:focus-visible, select.form-control:focus-visible, textarea.form-control:focus-visible,
+select.form-control:focus, textarea.form-control:focus {
+  border-color: #b4ff72 !important;
+  outline: 2px solid #b4ff72 !important;
+  outline-offset: 1px !important;
+}
+
+/* 1.2.1: page numbers show dark text on the accent fill when hovered, focused or active */
+.pagination > li > a:hover, .pagination > li > a:focus, .pagination > li > span:hover, .pagination > li > span:focus,
+.pagination > .active > a, .pagination > .active > a:hover, .pagination > .active > a:focus,
+.pagination > .active > span, .pagination > .active > span:hover, .pagination > .active > span:focus { color: #07110a !important; }
+
+/* 1.2.1: a hovered link on a hovered tab, list item or table row stays readable (4.5:1 or better) */
+.nav-tabs > li:not(.active) > a:hover, .nav-tabs > li:not(.active) > a:focus,
+a.list-group-item:not(.active):hover, a.list-group-item:not(.active):focus,
+.table-hover > tbody > tr:hover a:hover, .table-hover > tbody > tr:hover a:focus { color: #b4ff72 !important; }
+
+
+/* 1.2.1: on narrow screens a dropdown never grows wider than the screen (Reporting > Insight overflowed by about 15 px at phone width) */
+.bootstrap-select, .bootstrap-select > .dropdown-toggle { max-width: min(100%, calc(100vw - 40px)) !important; }
+.pull-right:has(> .bootstrap-select) { max-width: 100%; }
+
+/* 1.2.1: standard form tables fit the screen on phones (Firewall and System pages, with the wider theme fonts) */
+@media (max-width: 767px) {
+  table.opnsense_standard_table_form { table-layout: fixed; width: 100%; }
+}
+
+/* 1.2.1: Tabulator page buttons on hover/focus: dark text on the accent fill */
+.tabulator .tabulator-footer .tabulator-page:not(:disabled):hover,
+.tabulator .tabulator-footer .tabulator-page:not(:disabled):focus-visible {
+  color: #07110a !important;
+}

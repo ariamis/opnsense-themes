@@ -1,6 +1,6 @@
 /* Retro Phosphor Amber theme OPNsense */
 (function () {
-  var OUT = ["#0c0c0c", "#1f110a", "#3f120c", "#63150b", "#820b0a", "#b3030b", "#dc040c", "#fa5f08", "#ff880a", "#ffbb0d"];
+  var OUT = ["#0c0c0c", "#1f110a", "#3f120c", "#63150b", "#820b0a", "#b3030b", "#dc040c", "#fa5f08", "#ff880a", "#ffbb0d", "#f3a770", "#8f1b15"];
   var KEYS = ["backgroundColor", "borderColor", "pointBackgroundColor", "pointBorderColor", "hoverBackgroundColor", "hoverBorderColor"];
   var cx = document.createElement("canvas").getContext("2d");
 
@@ -35,7 +35,7 @@
     return "#ffbb0d";
   }
 
-  var CLASSIC = {"#1f77b4": "#ffbb0d", "#ff7f0e": "#ff880a", "#2ca02c": "#dc040c", "#d62728": "#820b0a", "#9467bd": "#fa5f08", "#8c564b": "#63150b", "#e377c2": "#b3030b", "#7f7f7f": "#3f120c", "#bcbd22": "#ffbb0d", "#17becf": "#ff880a"};
+  var CLASSIC = {"#1f77b4": "#ffbb0d", "#ff7f0e": "#ff880a", "#2ca02c": "#dc040c", "#d62728": "#820b0a", "#9467bd": "#fa5f08", "#8c564b": "#63150b", "#e377c2": "#b3030b", "#7f7f7f": "#3f120c", "#bcbd22": "#f3a770", "#17becf": "#8f1b15"};
 
   function map(c) {
     if (typeof c !== "string") return c;
@@ -81,9 +81,18 @@
 
   var GRID = "rgba(99, 21, 11, 0.8)";
 
+  /* 1.2.1: series colours for line and bar charts (Reporting > Insight interface totals), same order as the pie charts */
+  var SERIES = ['#ffbb0d', '#ff880a', '#dc040c', '#820b0a', '#fa5f08', '#63150b', '#b3030b', '#3f120c', '#f3a770', '#8f1b15'];
+  function rgba(c, a) { return "rgba(" + parseInt(c.substr(1, 2), 16) + "," + parseInt(c.substr(3, 2), 16) + "," + parseInt(c.substr(5, 2), 16) + "," + a + ")"; }
+
   var plugin = {
     id: "retrophosphor-amber-recolor",
     beforeUpdate: function (chart) {
+      /* 1.2.1: every thermal bar starts 20 degrees below zero so even a cool sensor gets a bar long enough for its label */
+      if (chart.canvas && chart.canvas.id === "thermalsensors-chart" && chart.options.scales && chart.options.scales.x) {
+        chart.options.scales.x.min = -20;
+        (chart.data.datasets || []).forEach(function (ds) { ds.base = -20; });
+      }
       var scales = chart.options.scales || {};
       Object.keys(scales).forEach(function (k) {
         try {
@@ -98,6 +107,19 @@
         wrap(ds, id === "memory-chart" || id === "disk-chart" ? gaugeMap : map);
         if (round && ds.borderColor == null) ds.borderColor = "#0c0c0c";
       });
+    },
+    beforeLayout: function (chart) {
+      /* 1.2.1: runs after Chart.js has picked its default colours; when two series of a line or bar chart share a colour, give each series its own */
+      var kind = chart.config.type, dsl = chart.data.datasets || [];
+      if ((kind === "line" || kind === "bar") && dsl.length > 1) {
+        var seen = {}, dup = false;
+        dsl.forEach(function (ds) { var c = typeof ds.borderColor === "string" ? ds.borderColor : null; if (c) { if (seen[c]) dup = true; seen[c] = 1; } });
+        if (dup) dsl.forEach(function (ds, i) {
+          var c = SERIES[i % SERIES.length], m = typeof ds.backgroundColor === "string" ? /rgba\([^)]*,\s*([\d.]+)\)/.exec(ds.backgroundColor) : null;
+          ds.borderColor = c; ds.pointBackgroundColor = c; ds.pointBorderColor = c; ds.hoverBorderColor = c; ds.hoverBackgroundColor = c;
+          ds.backgroundColor = m ? rgba(c, m[1]) : c;
+        });
+      }
     }
   };
 
@@ -115,6 +137,20 @@
   function setupSmoothie(S) {
     if (!S || !S.prototype || S.__retrophosphor_amber) return;
     S.__retrophosphor_amber = true;
+    /* 1.2.1: room above and below the curve so the 3 px line is not cut off at its peak and at zero; the axis labels keep showing the real maximum and minimum */
+    var stream = S.prototype.streamTo;
+    if (stream) S.prototype.streamTo = function (canvas, delay) {
+      try {
+        var o = this.options;
+        if (o && !o.yRangeFunction) {
+          var pad = 0;
+          o.yRangeFunction = function (r) { pad = (r.max - r.min) * 0.07 || 1; return { min: r.min - pad, max: r.max + pad }; };
+          o.yMinFormatter = function (m, p) { return (Math.round(+m + pad) || 0).toFixed(p); };
+          o.yMaxFormatter = function (m, p) { return (Math.round(+m - pad) || 0).toFixed(p); };
+        }
+      } catch (e) {}
+      return stream.call(this, canvas, delay);
+    };
     var add = S.prototype.addTimeSeries;
     S.prototype.addTimeSeries = function (ts, opts) {
       if (opts) ["strokeStyle", "fillStyle"].forEach(function (k) { if (typeof opts[k] === "string") opts[k] = map(opts[k]); });
@@ -171,7 +207,7 @@
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   }
   function hexLum(h) { return lum(parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)); }
-  var dl = hexLum(DARK), ll = hexLum(LIGHT), queued = false;
+  var ACCENT = "#ff880a", dl = hexLum(DARK), ll = hexLum(LIGHT), queued = false;
   function fix() {
     queued = false;
     var list = document.querySelectorAll('.badge[style*="background"], .label[style*="background"]');
@@ -180,6 +216,9 @@
       if (!m || m.length < 3 || (m.length > 3 && parseFloat(m[3]) < 0.5)) continue;
       var l = lum(+m[0], +m[1], +m[2]);
       var useDark = (l + 0.05) / (dl + 0.05) >= (ll + 0.05) / (l + 0.05);
+      var best = Math.max((l + 0.05) / (dl + 0.05), (ll + 0.05) / (l + 0.05));
+      /* 1.2.1: a mid-grey chip background reaches 4.5:1 with neither dark nor light text, so it takes the theme accent with dark text */
+      if (best < 4.5) { list[i].style.setProperty("background-color", ACCENT, "important"); list[i].style.setProperty("color", DARK, "important"); continue; }
       list[i].style.setProperty("color", useDark ? DARK : LIGHT, "important");
     }
   }
@@ -194,12 +233,26 @@
   if (!proto || proto.__themeThermal) return;
   proto.__themeThermal = true;
   var prev = proto.fillText;
-  proto.fillText = function (t) {
+  proto.fillText = function (t, x, y) {
     if (this.canvas && this.canvas.id === "thermalsensors-chart" && /\u00b0\s*C/.test(String(t))) {
-      var old = this.fillStyle;
-      this.fillStyle = "#0c0c0c";
-      var r = prev.apply(this, arguments);
-      this.fillStyle = old;
+      var oldFill = this.fillStyle, oldAlign = this.textAlign, fg = "#0c0c0c";
+      try {
+        /* 1.2.1: a label wider than its bar is drawn just past the end of the bar, in the light text colour */
+        var ch = window.Chart && window.Chart.getChart && window.Chart.getChart(this.canvas);
+        var bars = ch && ch.getDatasetMeta(0).data, w = this.measureText(String(t)).width;
+        for (var i = 0; bars && i < bars.length; i++) {
+          var b = bars[i];
+          if (Math.abs(b.y - y) <= (b.height || 20) / 2 + 2) {
+            var lo = Math.min(b.x, b.base), hi = Math.max(b.x, b.base);
+            var oldFont = this.font, sz = parseFloat(oldFont); while (w + 8 > hi - lo && sz > 9) { sz -= 1; this.font = oldFont.replace(/[\d.]+px/, sz + "px"); w = this.measureText(String(t)).width; } if (w + 8 > hi - lo) { this.textAlign = "left"; x = hi + 6; fg = window.Chart.defaults.color || "#ffffff"; }
+            break;
+          }
+        }
+      } catch (e) {}
+      this.fillStyle = fg;
+      var args = Array.prototype.slice.call(arguments); args[1] = x;
+      var r = prev.apply(this, args);
+      this.fillStyle = oldFill; this.textAlign = oldAlign; if (oldFont) this.font = oldFont;
       return r;
     }
     return prev.apply(this, arguments);
@@ -208,25 +261,35 @@
 
 /* 1.0.1: theme palette for the pie and doughnut charts (Firewall > Log Files > Overview). Colours are set per slice and per legend dot, in order. */
 (function () {
-  var PAL = ['#ffbb0d', '#ff880a', '#dc040c', '#820b0a', '#fa5f08', '#63150b', '#b3030b', '#3f120c', '#ffbb0d', '#ff880a'].map(function (c) { return c; }), EDGE = "#0c0c0c", queued = false;
+  var PAL = ['#ffbb0d', '#ff880a', '#dc040c', '#820b0a', '#fa5f08', '#63150b', '#b3030b', '#3f120c', '#f3a770', '#8f1b15'].map(function (c) { return c; }), EDGE = "#0c0c0c", queued = false;
   function setp(el, prop, val) {
     if (el.style.getPropertyValue(prop) === val && el.style.getPropertyPriority(prop) === "important") return;
     el.style.setProperty(prop, val, "important");
   }
+  /* 1.2.1: beyond the last palette colour the same colours come round again at lower opacity, so slice 13 does not look like slice 1 */
+  function fade(i) { var r = Math.floor(i / PAL.length); return r === 0 ? "1" : r === 1 ? "0.6" : "0.35"; }
   function paint() {
     queued = false;
     var svgs = document.querySelectorAll("svg");
     for (var s = 0; s < svgs.length; s++) {
       var slices = svgs[s].querySelectorAll(".nv-pie .nv-slice");
-      if (!slices.length) continue;
+      /* 1.2.1: stacked area and bar charts (Reporting > Insight) get one distinct palette colour per series */
+      var grp = svgs[s].querySelectorAll(".nv-stackedarea .nv-group, .nv-multibar .nv-group");
+      for (var g = 0; g < grp.length; g++) {
+        var gc = PAL[g % PAL.length];
+        setp(grp[g], "fill", gc); setp(grp[g], "stroke", gc);
+        var shapes = grp[g].querySelectorAll("path.nv-area, rect");
+        for (var q = 0; q < shapes.length; q++) { setp(shapes[q], "fill", gc); if (g >= PAL.length) setp(shapes[q], "fill-opacity", fade(g)); }
+      }
+      if (!slices.length && !grp.length) continue;
       for (var i = 0; i < slices.length; i++) {
         var col = PAL[i % PAL.length], path = slices[i].querySelector("path");
-        if (path) { setp(path, "fill", col); setp(path, "stroke", EDGE); }
+        if (path) { setp(path, "fill", col); setp(path, "stroke", EDGE); setp(path, "fill-opacity", fade(i)); }
       }
       var dots = svgs[s].querySelectorAll(".nv-legend .nv-series .nv-legend-symbol");
       for (var k = 0; k < dots.length; k++) {
         var c2 = PAL[k % PAL.length];
-        setp(dots[k], "fill", c2); setp(dots[k], "stroke", c2);
+        setp(dots[k], "fill", c2); setp(dots[k], "stroke", c2); setp(dots[k], "fill-opacity", fade(k));
       }
     }
   }

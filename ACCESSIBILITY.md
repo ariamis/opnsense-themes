@@ -51,3 +51,22 @@ Limits: this is a sample page, not a live OPNsense page. OPNsense pages may over
 ## Calm pass (1.0.1)
 
 Bright accent and red stay for text, thin lines and small controls (buttons, tags, page numbers, ticked boxes). An extra, darker palette colour is used for wide, text-heavy or very loud areas: selected dropdown rows, panel heading bars, danger bars, Live View block rows and text selection. Night City: yellow #978d01 and red #b3002a (its own 1.0 dark red). The other themes use proportionally darker versions of their own accent and red, kept at 4.5:1 or better against their text. The display font (Orbitron) is no longer used for help text, captions or chips. Checkboxes, radio buttons and the file picker follow the theme palette. Chips coloured inline by the page get dark or light text by luminance (theme.js). Pie chart labels have an outline so they read on every slice colour.
+
+## 1.2.1 live check (all nine themes, OPNsense 26.7.10)
+
+Each theme was selected in System, Settings, General and checked on the Dashboard, Reporting: Insight and Reporting: Traffic of a running firewall.
+
+- Headings, bold text and table headers use the theme's own font on every page checked (no leftover Source Sans).
+- Thermal Sensors: every temperature label sits inside its bar, also for cool sensors.
+- Insight: the lines of the interface totals graphs each have their own palette colour; pie legends with more than 12 entries repeat the palette at lower opacity.
+- Traffic: no chip, badge or button below 4.5:1. Chips with a mid-grey background set by the page (for example the WAN badge, 4.3:1 before) now take the theme accent with dark text.
+- Text fields, dropdowns and text areas show a focus ring when reached with the keyboard (they showed none for dropdowns and text areas before). Checked with the browser script below, not on the live firewall.
+- `scripts/a11y-browser-check.py`: 126 text items per theme, 0 below WCAG AA in all nine; keyboard focus reached 48 of 48 elements, every element type shows a visible focus change.
+
+- Login page (rendered with each theme): no text below 4.5:1 in all nine, field text and placeholder 7.7:1 or better.
+- Hover and focus states of buttons, links, tabs, dropdown items, list items, table rows, page numbers and breadcrumbs (tested in a browser on a component page, all nine themes): none below 4.5:1. Fixed: page numbers were light text on the accent fill (1.0:1 to 1.6:1), and a hovered link on a hovered tab, list item or table row was 3.5:1 to 4.2:1 in the dracula, tokyonight and retrophosphor themes.
+- Phone width (390 px) and 200% zoom (756 px), 26 pages from the main menu: no page overflows more than the stock OPNsense theme. Fixed: the dropdown on Reporting: Insight was 15 px wider than a phone screen and standard form tables were 25 px too wide.
+
+Still not checked: dragging and touch gestures, screen readers, Firefox and Safari.
+
+- Table page buttons (Tabulator paginator): on hover and keyboard focus the stock theme put light text on the accent fill (about 1.6:1). Fixed with dark text in all nine themes; rest, active, hover and focus now all measure at least 4.5:1.

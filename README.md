@@ -1,6 +1,6 @@
 # OPNsense themes by ariamis
 
-Six dark themes for the OPNsense web interface. They are plain theme folders: nothing in OPNsense core is modified, and each one can be removed by selecting another theme and deleting its folder.
+Nine dark themes for the OPNsense web interface. They are plain theme folders: nothing in OPNsense core is modified, and each one can be removed by selecting another theme and deleting its folder.
 
 Tested on OPNsense 26.7.9_1 (FreeBSD 15.1). Other versions are untested. These are manual, unsupported theme installs, not an official OPNsense package. Try them on a non-production firewall first, and back up your configuration before copying files into `/usr/local/opnsense/www/themes/`.
 
@@ -9,6 +9,8 @@ Download the tarballs and `SHA256SUMS` from the [Releases page](https://github.c
 ## Screenshots
 
 Dashboard and login page of each theme. Hostnames, IP addresses and device names in the dashboard screenshots are blurred.
+
+The three `-rajdhani` themes (`dracula-rajdhani`, `tokyonight-rajdhani`, `retrophosphor-rajdhani`) look the same as their Inter counterparts except for the font, so they have no screenshots of their own.
 
 | Theme | Dashboard | Login |
 |---|---|---|
@@ -24,10 +26,13 @@ Dashboard and login page of each theme. Hostnames, IP addresses and device names
 | Theme | Palette | Fonts |
 |---|---|---|
 | `dracula-inter` | Dracula | Inter and Fira Code (bundled) |
+| `dracula-rajdhani` | Dracula | Rajdhani and Fira Code (bundled). Same as `dracula-inter` with the Night City font |
 | `dracula-macos` | Dracula | System font stack (no Inter, Fira Code or Apple fonts bundled) |
 | `nightcity` | Night City (black, yellow, cyan, red) | Rajdhani, Orbitron and Fira Code (bundled) |
 | `tokyonight` | Tokyo Night (Night variant) | Inter and Fira Code (bundled) |
+| `tokyonight-rajdhani` | Tokyo Night (Night variant) | Rajdhani and Fira Code (bundled). Same as `tokyonight` with the Night City font |
 | `retrophosphor` | Retro Phosphor (green phosphor on near-black) | Inter and Fira Code (bundled) |
+| `retrophosphor-rajdhani` | Retro Phosphor (green phosphor on near-black) | Rajdhani and Fira Code (bundled). Same as `retrophosphor` with the Night City font |
 | `retrophosphor-amber` | Amber, orange and red on near-black, terminal style | Fira Code (bundled) |
 
 Notes on fonts:

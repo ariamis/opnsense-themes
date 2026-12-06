@@ -1,6 +1,6 @@
 # Third-party notices
 
-The six themes (`dracula-inter`, `dracula-macos`, `nightcity`, `tokyonight`, `retrophosphor`, `retrophosphor-amber`) are derived from the OPNsense theme files and bundle third-party components. Each component keeps its own licence. The BSD 2-Clause licence in `LICENSE` (`LICENSE.ariamis` inside the archives) covers only the additions made by ariamis: the override CSS and `build/js/theme.js`.
+The nine themes (`dracula-inter`, `dracula-rajdhani`, `dracula-macos`, `nightcity`, `tokyonight`, `tokyonight-rajdhani`, `retrophosphor`, `retrophosphor-rajdhani`, `retrophosphor-amber`) are derived from the OPNsense theme files and bundle third-party components. Each component keeps its own licence. The BSD 2-Clause licence in `LICENSE` (`LICENSE.ariamis` inside the archives) covers only the additions made by ariamis: the override CSS and `build/js/theme.js`.
 
 Files in each theme archive:
 
@@ -49,10 +49,13 @@ Upstream sources:
 | Theme | Fonts in `build/fonts` | Licence text |
 |---|---|---|
 | `dracula-inter` | Inter (300, 400, 600), Fira Code (400), Source Sans Pro, Glyphicons Halflings | `OFL-inter.txt`, `OFL-fira-code.txt`, `LICENSE.SourceSansPro.txt` |
+| `dracula-rajdhani` | Rajdhani (400, 500, 600, 700), Fira Code (400), Source Sans Pro, Glyphicons Halflings | `OFL-rajdhani.txt`, `OFL-fira-code.txt`, `LICENSE.SourceSansPro.txt` |
 | `dracula-macos` | Source Sans Pro, Glyphicons Halflings. No Inter, Fira Code or Apple SF Pro files. | `LICENSE.SourceSansPro.txt` |
 | `nightcity` | Rajdhani (400, 500, 600, 700), Orbitron (500), Fira Code (400), Source Sans Pro, Glyphicons Halflings | `OFL-rajdhani.txt`, `OFL-orbitron.txt`, `OFL-fira-code.txt`, `LICENSE.SourceSansPro.txt` |
 | `tokyonight` | Inter (400, 600), Fira Code (400), Source Sans Pro, Glyphicons Halflings | `OFL-inter.txt`, `OFL-fira-code.txt`, `LICENSE.SourceSansPro.txt` |
+| `tokyonight-rajdhani` | Rajdhani (400, 500, 600, 700), Fira Code (400), Source Sans Pro, Glyphicons Halflings | `OFL-rajdhani.txt`, `OFL-fira-code.txt`, `LICENSE.SourceSansPro.txt` |
 | `retrophosphor` | Inter (400, 600), Fira Code (400), Source Sans Pro, Glyphicons Halflings | `OFL-inter.txt`, `OFL-fira-code.txt`, `LICENSE.SourceSansPro.txt` |
+| `retrophosphor-rajdhani` | Rajdhani (400, 500, 600, 700), Fira Code (400), Source Sans Pro, Glyphicons Halflings | `OFL-rajdhani.txt`, `OFL-fira-code.txt`, `LICENSE.SourceSansPro.txt` |
 | `retrophosphor-amber` | Fira Code (400), Source Sans Pro, Glyphicons Halflings | `OFL-fira-code.txt`, `LICENSE.SourceSansPro.txt` |
 
 The system font stack of `dracula-macos` names SF Pro, but no Apple font file is distributed. SF Pro is only used where the user's operating system provides it.
