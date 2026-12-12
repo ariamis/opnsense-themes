@@ -1,4 +1,21 @@
+<div align="center">
+
 # OPNsense themes by ariamis
+
+**Nine dark themes for the OPNsense web GUI.**
+
+Dracula · Night City · Tokyo Night · Retro Phosphor · bundled fonts · themed charts and logos · no core files modified
+
+[![release](https://img.shields.io/github/v/release/ariamis/opnsense-themes?label=release&color=blue)](https://github.com/ariamis/opnsense-themes/releases/latest)
+[![downloads](https://img.shields.io/github/downloads/ariamis/opnsense-themes/total?label=downloads&color=blue)](https://github.com/ariamis/opnsense-themes/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/ariamis/opnsense-themes?style=social)](https://github.com/ariamis/opnsense-themes/stargazers)
+[![license](https://img.shields.io/github/license/ariamis/opnsense-themes?label=license&color=blue)](LICENSE)
+[![OPNsense](https://img.shields.io/badge/OPNsense-26.7-d94f00)](https://opnsense.org/)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20me-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/helcipher)
+
+[Screenshots](#screenshots) · [Themes](#themes) · [Install](#install-manual-over-ssh) · [Uninstall](#uninstall) · [Firmware updates](#after-a-firmware-update) · [Build](#build-it-yourself) · [Releases](https://github.com/ariamis/opnsense-themes/releases)
+
+</div>
 
 Nine dark themes for the OPNsense web interface. They are plain theme folders: nothing in OPNsense core is modified, and each one can be removed by selecting another theme and deleting its folder.
 
